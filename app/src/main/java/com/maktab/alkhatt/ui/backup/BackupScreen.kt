@@ -214,7 +214,7 @@ fun BackupHistoryItem(backup: BackupHistory) {
             )
             spacer(Modifier.size(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(backup.type == "export" ? "تصدير" : "استيراد", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(if (backup.type == "export") "تصدير" else "استيراد", fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 Text(formatDateTime(backup.createdAt), fontSize = 12.sp, color = MaktabTheme.colorScheme.onSurfaceVariant)
             }
             Text(formatFileSize(backup.fileSize), fontSize = 14.sp, color = MaktabTheme.colorScheme.onSurfaceVariant)
