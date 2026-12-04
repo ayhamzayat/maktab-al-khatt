@@ -1,0 +1,50 @@
+<resources>
+    <color name="primary">#1B5E20</color>
+    <color name="primary_variant">#2E7D32</color>
+    <color name="primary_container">#A5D6A7</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_primary_container">#1B5E20</color>
+
+    <color name="secondary">#0D47A1</color>
+    <color name="secondary_variant">#1565C0</color>
+    <color name="secondary_container">#BBDEFB</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="on_secondary_container">#0D47A1</color>
+
+    <color name="tertiary">#E65100</color>
+    <color name="tertiary_variant">#EF6C00</color>
+    <color name="tertiary_container">#FFCC80</color>
+    <color name="on_tertiary">#FFFFFF</color>
+    <color name="on_tertiary_container">#E65100</color>
+
+    <color name="error">#C62828</color>
+    <color name="error_container">#FFCDD2</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="on_error_container">#C62828</color>
+
+    <color name="surface">#FAFAFA</color>
+    <color name="surface_variant">#F5F5F5</color>
+    <color name="on_surface">#1C1B1F</color>
+    <color name="on_surface_variant">#49454F</color>
+
+    <color name="background">#FFFFFF</color>
+    <color name="on_background">#1C1B1F</color>
+
+    <color name="outline">#79747E</color>
+    <color name="outline_variant">#CAC4D0</color>
+
+    <color name="inverse_surface">#313033</color>
+    <color name="inverse_on_surface">#F4EFF4</color>
+    <color name="inverse_primary">#81C784</color>
+
+    <color name="shadow">#000000</color>
+    <color name="scrim">#000000</color>
+
+    <color name="success">#2E7D32</color>
+    <color name="warning">#F57F17</color>
+    <color name="info_color">#0288D1</color>
+
+    <color name="syriatel_green">#00A651</color>
+    <color name="mtn_yellow">#FFC107</color>
+    <color name="cash_blue">#2196F3</color>
+</resources>

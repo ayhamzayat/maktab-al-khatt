@@ -1,0 +1,218 @@
+<resources>
+    <string name="app_name">مكتب الخط</string>
+    <string name="app_name_short">مكتب الخط</string>
+
+    <!-- Welcome Screen -->
+    <string name="welcome_title">مرحباً بكم في مكتب الخط</string>
+    <string name="welcome_subtitle">تطبيق نقطة بيع واتصالات</string>
+    <string name="welcome_commission_text">نظام العمولة الافتراضي: 2٪ من كل عملية ناجحة</string>
+    <string name="welcome_terms">بالمتابعة، توافق على شروط الاستخدام وسياسة العمولة.</string>
+    <string name="welcome_agree_button">موافقة ومتابعة</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_demo_mode">الوضع التجريبي</string>
+    <string name="settings_demo_mode_desc">عرض أكواد العمليات دون تنفيذها (مُفعّل افتراضياً)</string>
+    <string name="settings_commission_rate">نسبة العمولة (%)</string>
+    <string name="settings_commission_number">رقم استلام العمولة (09XXXXXXXX)</string>
+    <string name="settings_syriatel_sim">شريحة سيرياتيل</string>
+    <string name="settings_mtn_sim">شريحة MTN</string>
+    <string name="settings_execution_mode">وضع التنفيذ</string>
+    <string name="settings_execution_direct">تنفيذ مباشر (USSD)</string>
+    <string name="settings_execution_dialer">فتح قائمة الاتصال</string>
+    <string name="settings_usd_codes">قوالب أكواد USSD</string>
+    <string name="settings_denominations">أسعار الفئات</string>
+    <string name="settings_exchange_rates">أسعار الصرف</string>
+    <string name="settings_usd_rate">سعر الدولار مقابل الليرة السورية</string>
+    <string name="settings_try_rate">سعر الليرة التركية مقابل الليرة السورية</string>
+    <string name="settings_debt_limit">حد الدين الافتراضي</string>
+    <string name="settings_about">عن التطبيق</string>
+    <string name="settings_terms">شروط الاستخدام</string>
+    <string name="settings_backup_export">تصدير نسخة احتياطية</string>
+    <string name="settings_backup_import">استيراد نسخة احتياطية</string>
+    <string name="settings_pin_lock">قفل التطبيق برمز PIN</string>
+    <string name="settings_change_pin">تغيير رمز PIN</string>
+    <string name="settings_remove_pin">إزالة القفل</string>
+
+    <!-- Main Screen -->
+    <string name="main_title">مكتب الخط</string>
+    <string name="main_balance_cashbox">الصندوق: %1$s ل.س</string>
+    <string name="main_pending_commission">عمولة مستحقة: %1$s ل.س</string>
+
+    <!-- Operation Types -->
+    <string name="op_syriatel_units">وحدات سيرياتيل</string>
+    <string name="op_mtn_units">وحدات MTN</string>
+    <string name="op_syriatel_cash">كاش سيرياتيل</string>
+    <string name="op_mtn_cash">كاش MTN</string>
+    <string name="op_syriatel_bill">فاتورة سيرياتيل</string>
+    <string name="op_mtn_bill">فاتورة MTN</string>
+    <string name="op_deposit">إيداع / دفعة للصندوق</string>
+    <string name="op_customers_debts">زبائن وديون</string>
+    <string name="op_transactions_log">سجل العمليات</string>
+    <string name="op_cashbox_movements">حركة الصندوق</string>
+    <string name="op_reports">تقارير</string>
+    <string name="op_backup">نسخ احتياطي</string>
+    <string name="op_settings">إعدادات</string>
+
+    <!-- Sale Flow -->
+    <string name="sale_select_type">اختر نوع العملية</string>
+    <string name="sale_select_company">اختر الشركة</string>
+    <string name="sale_enter_number">أدخل رقم الهاتف (10 خانات، يبدأ بـ 09)</string>
+    <string name="sale_enter_amount">أدخل المبلغ أو اختر الفئة</string>
+    <string name="sale_select_customer">اختر الزبون</string>
+    <string name="sale_customer_general">زبون عام</string>
+    <string name="sale_payment_method">طريقة الدفع</string>
+    <string name="sale_cash">نقدي</string>
+    <string name="sale_debt">دين</string>
+    <string name="sale_confirm_title">تأكيد العملية</string>
+    <string name="sale_number">الرقم: %1$s</string>
+    <string name="sale_company">الشركة: %1$s</string>
+    <string name="sale_type">النوع: %1$s</string>
+    <string name="sale_amount">المبلغ: %1$s ل.س</string>
+    <string name="sale_commission">العمولة (%1$.1f%%): %2$s ل.س</string>
+    <string name="sale_customer">الزبون: %1$s</string>
+    <string name="sale_payment">الدفع: %1$s</string>
+    <string name="sale_confirm_button">تأكيد وتنفيذ</string>
+    <string name="sale_cancel_button">إلغاء</string>
+
+    <!-- USSD -->
+    <string name="ussd_demo_code">كود العملية (تجريبي):\n%1$s</string>
+    <string name="ussd_executing">جاري تنفيذ الكود...</string>
+    <string name="ussd_success">العملية ناجحة</string>
+    <string name="ussd_failed">العملية فاشلة</string>
+    <string name="ussd_unknown">الحالة غير معروفة</string>
+    <string name="ussd_open_dialer">افتح قائمة الاتصال لتنفيذ الكود يدوياً</string>
+
+    <!-- Customers & Accounting -->
+    <string name="customers_title">الزبائن والديون</string>
+    <string name="customers_add">إضافة زبون</string>
+    <string name="customers_search">بحث بالاسم أو الهاتف...</string>
+    <string name="customers_empty">لا يوجد زبائن. اضغط \"إضافة زبون\" للبدء.</string>
+    <string name="customer_name">اسم الزبون</string>
+    <string name="customer_phone">رقم الهاتف</string>
+    <string name="customer_whatsapp">واتساب (اختياري)</string>
+    <string name="customer_note">ملاحظة</string>
+    <string name="customer_opening_balance">رصيد افتتاحي</string>
+    <string name="customer_debt_limit">حد الدين</string>
+    <string name="customer_saved_numbers">أرقام محفوظة</string>
+    <string name="customer_add_number">إضافة رقم</string>
+    <string name="customer_number_label">الرقم</string>
+    <string name="customer_number_city_code">كود المدينة (اختياري)</string>
+    <string name="customer_number_company">الشركة</string>
+    <string name="customer_number_note">ملاحظة</string>
+    <string name="customer_statement">كشف الحساب</string>
+    <string name="customer_receive_payment">قبض</string>
+    <string name="customer_pay">دفع</string>
+    <string name="customer_balance">الرصيد: %1$s ل.س</string>
+    <string name="customer_debt_limit_reached">وصل الدين للحد المسموح. لا يمكن البيع بالدين.</string>
+
+    <!-- Denominations -->
+    <string name="denominations_title">الفئات والأسعار</string>
+    <string name="denominations_syriatel">سيرياتيل</string>
+    <string name="denominations_mtn">MTN</string>
+    <string name="denominations_cash">الكاش</string>
+    <string name="denomination_value">قيمة الفئة</string>
+    <string name="denomination_sale_price">سعر البيع</string>
+    <string name="denomination_cost">الكلفة</string>
+    <string name="denomination_active">مفعّل</string>
+    <string name="denominations_update">تحديث الفئات</string>
+    <string name="denominations_empty">لا توجد فئات مضافة.</string>
+
+    <!-- Cashbox -->
+    <string name="cashbox_title">حركة الصندوق</string>
+    <string name="cashbox_receive">قبض</string>
+    <string name="cashbox_pay">دفع</string>
+    <string name="cashbox_amount">المبلغ</string>
+    <string name="cashbox_party">الجهة (زبون/مورد/صندوق)</string>
+    <string name="cashbox_note">ملاحظة</string>
+    <string name="cashbox_cash_only">نقدي فقط</string>
+    <string name="cashbox_current_balance">رصيد الصندوق الحالي: %1$s ل.س</string>
+    <string name="cashbox_empty">لا توجد حركات في الصندوق.</string>
+
+    <!-- Transactions Log -->
+    <string name="log_title">سجل العمليات</string>
+    <string name="log_filter_date">تصفية بالتاريخ</string>
+    <string name="log_filter_company">الشركة</string>
+    <string name="log_filter_type">النوع</string>
+    <string name="log_filter_status">الحالة</string>
+    <string name="log_filter_customer">الزبون</string>
+    <string name="log_filter_payment">طريقة الدفع</string>
+    <string name="log_status_success">ناجحة</string>
+    <string name="log_status_failed">فاشلة</string>
+    <string name="log_status_unknown">غير معروفة</string>
+    <string name="log_status_demo">تجريبية</string>
+    <string name="log_empty">لا توجد عمليات مسجلة.</string>
+
+    <!-- Reports -->
+    <string name="reports_title">التقارير</string>
+    <string name="report_daily">تقرير يومي</string>
+    <string name="report_monthly">تقرير شهري</string>
+    <string name="report_period_stats">إحصائيات الفترة</string>
+    <string name="report_sales">المبيعات: %1$s</string>
+    <string name="report_purchases">المشتريات: %1$s</string>
+    <string name="report_profit">الأرباح: %1$s</string>
+    <string name="report_cost">التكاليف: %1$s</string>
+    <string name="report_transfers_count">عدد التحويلات: %1$d</string>
+    <string name="report_by_company">حسب الشركة</string>
+    <string name="report_by_type">حسب النوع</string>
+    <string name="report_export">تصدير كشف الحساب</string>
+
+    <!-- Backup -->
+    <string name="backup_title">النسخ الاحتياطي</string>
+    <string name="backup_export_desc">تصدير قاعدة البيانات إلى ملف</string>
+    <string name="backup_import_desc">استيراد واستبدال البيانات الحالية</string>
+    <string name="backup_warning_import">تحذير: الاستيراد سيستبدل جميع البيانات الحالية ولا يمكن التراجع.</string>
+    <string name="backup_warning_rotate">تحذير قوي: تدوير الحسابات يحذف جميع الحركات ويثبت الأرصدة كرصيد افتتاحي. هذه العملية لا تُرجع.</string>
+    <string name="backup_confirm_rotate">اكتب \"موافق\" للتأكيد:</string>
+    <string name="backup_reminder">تذكير: مرّ 7 أيام منذ آخر نسخة احتياطية.</string>
+    <string name="backup_success_export">تم تصدير النسخة الاحتياطية بنجاح</string>
+    <string name="backup_success_import">تم استيراد النسخة الاحتياطية بنجاح</string>
+    <string name="backup_failed">فشل العملية</string>
+
+    <!-- PIN Lock -->
+    <string name="pin_title">قفل التطبيق</string>
+    <string name="pin_enter">أدخل رمز PIN (4 خانات)</string>
+    <string name="pin_create">إنشاء رمز PIN جديد</string>
+    <string name="pin_confirm">تأكيد رمز PIN</string>
+    <string name="pin_incorrect">رمز PIN غير صحيح</string>
+    <string name="pin_mismatch">رمزا PIN غير متطابقين</string>
+    <string name="pin_forgot">نسيت الرمز؟ مسح البيانات</string>
+    <string name="pin_warning_reset">تحذير: مسح البيانات سيحذف جميع المحاسبة والعمليات. لا يمكن التراجع.</string>
+
+    <!-- Common -->
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="edit">تعديل</string>
+    <string name="add">إضافة</string>
+    <string name="search">بحث</string>
+    <string name="filter">تصفية</string>
+    <string name="clear_filters">مسح التصفية</string>
+    <string name="confirm">تأكيد</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+    <string name="ok">موافق</string>
+    <string name="error">خطأ</string>
+    <string name="success">نجاح</string>
+    <string name="warning">تحذير</string>
+    <string name="info">معلومات</string>
+    <string name="loading">جاري التحميل...</string>
+    <string name="no_data">لا توجد بيانات</string>
+    <string name="required_field">حقل مطلوب</string>
+    <string name="invalid_phone">رقم هاتف غير صالح. يجب أن يكون 10 خانات ويبدأ بـ 09</string>
+    <string name="invalid_amount">مبلغ غير صالح</string>
+    <string name="permission_phone_required">صلاحية الهاتف مطلوبة للوضع الحقيقي</string>
+    <string name="permission_notification_required">صلاحية الإشعارات مطلوبة</string>
+    <string name="commission_send_title">إرسال العمولة</string>
+    <string name="commission_send_desc">إجمالي العمولة المستحقة: %1$s ل.س</string>
+    <string name="commission_send_button">إرسال إلى %1$s</string>
+    <string name="commission_sent">تم إرسال العمولة بنجاح</string>
+    <string name="rotation_confirm_text">موافق</string>
+
+    <!-- About & Terms -->
+    <string name="about_title">عن التطبيق</string>
+    <string name="about_version">الإصدار 1.0.0</string>
+    <string name="about_description">تطبيق نقطة بيع واتصالات لمكتب الخط. يبيع وحدات وسداد فواتير وتعبئة كاش لسيرياتيل و MTN، مع نظام محاسبة كامل على الجهاز.</string>
+    <string name="terms_title">شروط الاستخدام</string>
+    <string name="terms_content">كتابة صاحب المكتب لشروط الاستخدام هنا...</string>
+</resources>

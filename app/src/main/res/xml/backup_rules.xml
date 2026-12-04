@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="maktab_database.db" />
+    <include domain="sharedpref" path="maktab_preferences.xml" />
+    <include domain="sharedpref" path="maktab_settings.preferences_pb" />
+    <exclude domain="file" path="cache" />
+</full-backup-content>
