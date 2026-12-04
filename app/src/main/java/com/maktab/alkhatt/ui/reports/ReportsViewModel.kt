@@ -28,17 +28,17 @@ class ReportsViewModel @Inject constructor(
         .map { date ->
             transactionRepository.getDailyReport(date)
         }
-        .flattenMerge()
+        
 
     val monthlyReportFlow: Flow<TransactionRepository.ReportData> = combine(_startDate, _endDate) { start, end ->
         val year = LocalDate.ofInstant(start, ZoneId.systemDefault()).year
         val month = LocalDate.ofInstant(start, ZoneId.systemDefault()).monthValue
         transactionRepository.getMonthlyReport(year, month)
-    }.flattenMerge()
+    }
 
     val periodStatsFlow: Flow<TransactionRepository.PeriodStats> = combine(_startDate, _endDate) { start, end ->
         transactionRepository.getPeriodStats(start, end)
-    }.flattenMerge()
+    }
 
     fun setDateRange(start: Instant, end: Instant) {
         _startDate.value = start

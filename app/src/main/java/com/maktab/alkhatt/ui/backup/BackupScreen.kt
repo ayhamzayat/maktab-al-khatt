@@ -38,7 +38,9 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BackupScreen(onBack: () -> Unit) {
-    val viewModel: BackupViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val viewModel: BackupViewModel = org.koin.androidx.compose.koinViewModel()
+    val uiScope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     val exporting by viewModel.exporting.collectAsState(initial = false)
     val importing by viewModel.importing.collectAsState(initial = false)
@@ -105,15 +107,9 @@ fun BackupScreen(onBack: () -> Unit) {
                     Spacer(Modifier.size(16.dp))
                     Button(
                         onClick = {
-                            viewModel.exportDatabase().collect { result ->
-                                when (result) {
-                                    is Result.Success -> {
-                                        // Show success
-                                    }
-                                    is Result.Failure -> {
-                                        // Show error
-                                    }
-                                }
+                            viewModel.exportDatabase { result ->
+                                val msg = if (result.isSuccess) "تم إنشاء النسخة الاحتياطية" else "فشل إنشاء النسخة الاحتياطية"
+                                android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
                             }
                         },
                         enabled = !exporting,

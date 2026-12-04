@@ -141,7 +141,7 @@ class SaleViewModel @Inject constructor(
                _validationError.value == null
     }
 
-    fun getConfirmationData(): ConfirmationData? {
+    suspend fun getConfirmationData(): ConfirmationData? {
         val company = _selectedCompany.value
         val type = _selectedType.value
         val account = _accounts.value.firstOrNull { it.id == _selectedAccountId.value }
@@ -185,14 +185,22 @@ class SaleViewModel @Inject constructor(
             )
 
             _isProcessing.value = false
-            _result.value = when (result) {
-                is Result.Success -> SaleResult.Success(result.value)
-                is Result.Failure -> SaleResult.Error(result.exception.message ?: "خطأ غير معروف")
-            }
+            _result.value = result.fold(
+                onSuccess = { SaleResult.Success(it) },
+                onFailure = { SaleResult.Error(it.message ?: "خطأ غير معروف") }
+            )
         }
     }
 
-    fun executeUssd(transactionId: Long): Flow<String> = transactionRepository.executeUssd(transactionId).asFlow()
+    private val _ussdResponse = MutableStateFlow<String?>(null)
+    val ussdResponse: Flow<String?> = _ussdResponse.asStateFlow()
+
+    fun executeUssd(transactionId: Long) {
+        viewModelScope.launch {
+            val result = transactionRepository.executeUssd(transactionId)
+            _ussdResponse.value = result.fold(onSuccess = { it }, onFailure = { it.message ?: "فشل تنفيذ الكود" })
+        }
+    }
 
     fun updateTransactionStatus(transactionId: Long, status: com.maktab.alkhatt.model.TransactionStatus, response: String) {
         viewModelScope.launch {

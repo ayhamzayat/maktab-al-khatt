@@ -61,19 +61,23 @@ class BackupViewModel @Inject constructor(
         }
     }
 
-    fun exportDatabase(): Flow<Result<File>> {
+    fun exportDatabase(onResult: (kotlin.Result<File>) -> Unit = {}) {
         _exporting.value = true
-        return backupRepository.exportDatabase().asFlow().onCompletion {
+        viewModelScope.launch {
+            val result = backupRepository.exportDatabase()
             _exporting.value = false
             loadData()
+            onResult(result)
         }
     }
 
-    fun importDatabase(file: File): Flow<Result<Unit>> {
+    fun importDatabase(file: File, onResult: (kotlin.Result<Unit>) -> Unit = {}) {
         _importing.value = true
-        return backupRepository.importDatabase(file).asFlow().onCompletion {
+        viewModelScope.launch {
+            val result = backupRepository.importDatabase(file)
             _importing.value = false
             loadData()
+            onResult(result)
         }
     }
 

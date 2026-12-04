@@ -43,7 +43,8 @@ fun MainScreen(
     onNavigateToBackup: () -> Unit,
     onNavigateToSettings: () -> Unit
 ) {
-    val viewModel: MainViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val viewModel: MainViewModel = org.koin.androidx.compose.koinViewModel()
+    val uiScope = rememberCoroutineScope()
 
     val cashbox by viewModel.cashboxFlow.collectAsState(initial = null)
     val demoMode by viewModel.demoModeFlow.collectAsState(initial = true)
@@ -58,11 +59,11 @@ fun MainScreen(
         OperationItem("فاتورة MTN", Icons.Default.ReceiptLong, Color(0xFFFFC107)) { onNavigateToSale(Company.MTN, OperationType.BILL) },
         OperationItem("إيداع / دفعة للصندوق", Icons.Default.AccountBalanceWallet, MaktabTheme.colorScheme.tertiary) { onNavigateToCashbox() },
         OperationItem("زبائن وديون", Icons.Default.People, MaktabTheme.colorScheme.secondary) { onNavigateToCustomers() },
-        OperationItem("سجل العمليات", Icons.Default.ListAlt, MaktabTheme.colorScheme.info.toArgb()) { onNavigateToTransactions() },
+        OperationItem("سجل العمليات", Icons.Default.ListAlt, MaktabTheme.colorScheme.info) { onNavigateToTransactions() },
         OperationItem("حركة الصندوق", Icons.Default.SwapHoriz, MaktabTheme.colorScheme.tertiary) { onNavigateToCashbox() },
         OperationItem("تقارير", Icons.Default.Storage, MaktabTheme.colorScheme.secondary) { onNavigateToReports() },
         OperationItem("نسخ احتياطي", Icons.Default.Settings, MaktabTheme.colorScheme.tertiary) { onNavigateToBackup() },
-        OperationItem("إعدادات", Icons.Default.Settings, MaktabTheme.colorScheme.onSurfaceVariant.toArgb()) { onNavigateToSettings() }
+        OperationItem("إعدادات", Icons.Default.Settings, MaktabTheme.colorScheme.onSurfaceVariant) { onNavigateToSettings() }
     )
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -124,7 +125,7 @@ fun MainScreen(
             Spacer(Modifier.size(8.dp))
 
             LazyVerticalGrid(
-                cells = GridCells.Fixed(2),
+                columns = GridCells.Fixed(2),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -141,7 +142,7 @@ fun MainScreen(
 }
 
 @Composable
-fun InfoCard(
+fun RowScope.InfoCard(
     title: String,
     value: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
@@ -192,7 +193,7 @@ fun OperationCard(item: OperationItem) {
                 color = item.color,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
-                overflow = androidx.compose.ui.text.TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis
             )
         }
     }

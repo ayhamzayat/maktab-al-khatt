@@ -38,7 +38,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransactionsScreen(onBack: () -> Unit) {
-    val viewModel: TransactionsViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val viewModel: TransactionsViewModel = org.koin.androidx.compose.koinViewModel()
+    val uiScope = rememberCoroutineScope()
 
     val transactions by viewModel.transactionsFlow.collectAsState(initial = emptyList())
 

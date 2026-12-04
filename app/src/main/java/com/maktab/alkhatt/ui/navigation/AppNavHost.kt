@@ -154,7 +154,7 @@ fun androidx.navigation.NavGraphBuilder.appNavGraph(
 
 @Composable
 fun AppNavHost(
-    navController: NavController = rememberNavController(),
+    navController: androidx.navigation.NavHostController = rememberNavController(),
     startDestination: String = Screen.Welcome.route
 ) {
     NavHost(

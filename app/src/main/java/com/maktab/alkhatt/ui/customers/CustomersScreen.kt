@@ -31,7 +31,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomersScreen(onBack: () -> Unit) {
-    val viewModel: CustomersViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val viewModel: CustomersViewModel = org.koin.androidx.compose.koinViewModel()
+    val uiScope = rememberCoroutineScope()
 
     val customers by viewModel.customersFlow.collectAsState(initial = emptyList())
     val generalCustomer by viewModel.generalCustomerFlow.collectAsState(initial = null)
@@ -39,6 +40,8 @@ fun CustomersScreen(onBack: () -> Unit) {
     var searchQuery by remember { mutableStateOf("") }
     var showingAddCustomer by remember { mutableStateOf(false) }
     var editingCustomer by remember { mutableStateOf<Account?>(null) }
+    var receivingFrom by remember { mutableStateOf<Account?>(null) }
+    var payingTo by remember { mutableStateOf<Account?>(null) }
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -102,7 +105,7 @@ fun CustomersScreen(onBack: () -> Unit) {
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    if (generalCustomer != null) {
+                    generalCustomer?.let { generalCustomer ->
                         item {
                             CustomerItem(
                                 account = generalCustomer,
@@ -118,8 +121,8 @@ fun CustomersScreen(onBack: () -> Unit) {
                             account = customer,
                             isGeneral = false,
                             onClick = { editingCustomer = customer },
-                            onReceivePayment = { showReceivePaymentDialog(customer) },
-                            onPay = { showPayDialog(customer) }
+                            onReceivePayment = { receivingFrom = customer },
+                            onPay = { payingTo = customer }
                         )
                     }
                 }
@@ -135,11 +138,37 @@ fun CustomersScreen(onBack: () -> Unit) {
         Icon(Icons.Default.Add, contentDescription = "إضافة", tint = MaktabTheme.colorScheme.onPrimary)
     }
 
+    receivingFrom?.let { customer ->
+        com.maktab.alkhatt.ui.cashbox.DepositPaymentDialog(
+            title = "قبض من ${customer.name}",
+            isDeposit = true,
+            partyRole = customer.partyRole,
+            onDismiss = { receivingFrom = null },
+            onSave = { amount, note ->
+                uiScope.launch { viewModel.receivePayment(customer.id, amount, note) }
+                receivingFrom = null
+            }
+        )
+    }
+
+    payingTo?.let { customer ->
+        com.maktab.alkhatt.ui.cashbox.DepositPaymentDialog(
+            title = "دفع لـ ${customer.name}",
+            isDeposit = false,
+            partyRole = customer.partyRole,
+            onDismiss = { payingTo = null },
+            onSave = { amount, note ->
+                uiScope.launch { viewModel.payCustomer(customer.id, amount, note) }
+                payingTo = null
+            }
+        )
+    }
+
     if (showingAddCustomer) {
         AddCustomerDialog(
             onDismiss = { showingAddCustomer = false },
             onSave = { name, phone, whatsapp, note, openingBalance, debtLimit ->
-                viewModel.addCustomer(name, phone, whatsapp, note, openingBalance, debtLimit)
+                uiScope.launch { viewModel.addCustomer(name, phone, whatsapp, note, openingBalance, debtLimit) }
                 showingAddCustomer = false
             }
         )
@@ -150,11 +179,11 @@ fun CustomersScreen(onBack: () -> Unit) {
             customer = customer,
             onDismiss = { editingCustomer = null },
             onSave = { updated ->
-                viewModel.updateCustomer(updated)
+                uiScope.launch { viewModel.updateCustomer(updated) }
                 editingCustomer = null
             },
             onDelete = {
-                viewModel.deleteCustomer(customer.id)
+                uiScope.launch { viewModel.deleteCustomer(customer.id) }
                 editingCustomer = null
             }
         )
@@ -209,8 +238,8 @@ fun CustomerItem(
             }
             if (!isGeneral) {
                 Column(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Button(onClick = onReceivePayment, modifier = Modifier.width(80.dp).height(32.dp)) {
                         Text("قبض", fontSize = 12.sp)

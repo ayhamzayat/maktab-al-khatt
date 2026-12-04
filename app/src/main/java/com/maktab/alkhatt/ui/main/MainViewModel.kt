@@ -26,6 +26,7 @@ class MainViewModel @Inject constructor(
         }
 
     val demoModeFlow: Flow<Boolean> = settingsRepository.demoMode
+    val welcomeCompletedFlow: Flow<Boolean> = settingsRepository.welcomeCompleted
 
     fun sendCommission() {
         viewModelScope.launch {

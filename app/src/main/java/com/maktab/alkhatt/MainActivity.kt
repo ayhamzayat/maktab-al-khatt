@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaktabTheme {
                 val navController = rememberNavController()
-                val welcomeComplete by mainViewModel.welcomeCompleted.collectAsState(initial = false)
+                val welcomeComplete by mainViewModel.welcomeCompletedFlow.collectAsState(initial = false)
                 val demoMode by mainViewModel.demoModeFlow.collectAsState(initial = true)
                 val pinEnabled by pinLockViewModel.pinEnabled.collectAsState(initial = false)
                 val pinVerified by pinLockViewModel.pinVerified.collectAsState(initial = false)

@@ -31,7 +31,8 @@ import kotlinx.coroutines.launch
 fun PinLockScreen(onVerified: () -> Unit) {
     var pinDigits by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
-    val viewModel: PinLockViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val viewModel: PinLockViewModel = org.koin.androidx.compose.koinViewModel()
+    val uiScope = rememberCoroutineScope()
 
     val pinEnabled by viewModel.pinEnabled.collectAsState(initial = false)
     val pinVerified by viewModel.pinVerified.collectAsState(initial = false)
@@ -175,7 +176,7 @@ fun PinLockScreen(onVerified: () -> Unit) {
                 onClick = {
                     if (pinDigits.length == 4) {
                         viewModel.verifyPin(pinDigits)
-                        if (!vmError?.contains("غير صحيح") == true) {
+                        if (vmError?.contains("غير صحيح") != true) {
                             pinDigits = ""
                         }
                     }

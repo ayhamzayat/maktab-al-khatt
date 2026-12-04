@@ -31,7 +31,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(onBack: () -> Unit) {
-    val viewModel: SettingsViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val viewModel: SettingsViewModel = org.koin.androidx.compose.koinViewModel()
+    val uiScope = rememberCoroutineScope()
 
     val demoMode by viewModel.demoMode.collectAsState(initial = true)
     val commissionRate by viewModel.commissionRate.collectAsState(initial = 2.0)
@@ -447,7 +448,7 @@ fun DenominationsSection(viewModel: SettingsViewModel) {
 @Composable
 fun DenominationGroup(
     label: String,
-    denominations: Map<Long, androidx.compose.runtime.Triple<Long, Long, Boolean>>,
+    denominations: Map<Long, Triple<Long, Long, Boolean>>,
     onSave: (Long, Long, Long, Boolean) -> Unit,
     onDelete: (Long) -> Unit
 ) {

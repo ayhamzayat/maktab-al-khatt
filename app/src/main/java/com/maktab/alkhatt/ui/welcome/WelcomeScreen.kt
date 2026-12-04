@@ -31,7 +31,8 @@ import kotlinx.coroutines.launch
 fun WelcomeScreen(onComplete: () -> Unit) {
     var termsAccepted by remember { mutableStateOf(false) }
     var commissionRate by remember { mutableStateOf("2") }
-    val viewModel: WelcomeViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val viewModel: WelcomeViewModel = org.koin.androidx.compose.koinViewModel()
+    val uiScope = rememberCoroutineScope()
 
     androidx.compose.runtime.LaunchedEffect(Unit) {
         viewModel.loadSettings()

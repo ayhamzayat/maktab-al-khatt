@@ -33,8 +33,6 @@ class MaktabApplication : Application() {
     companion object {
         lateinit var instance: MaktabApplication
             private set
-
-        fun getInstance(): MaktabApplication = instance
     }
 
     override fun attachBaseContext(base: Context) {

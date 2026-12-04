@@ -39,7 +39,8 @@ fun SaleScreen(
     type: OperationType,
     onBack: () -> Unit
 ) {
-    val viewModel: SaleViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val viewModel: SaleViewModel = org.koin.androidx.compose.koinViewModel()
+    val uiScope = rememberCoroutineScope()
 
     val denominations by viewModel.denominations.collectAsState(initial = emptyList())
     val accounts by viewModel.accounts.collectAsState(initial = emptyList())
@@ -322,7 +323,7 @@ fun DenominationChip(
 }
 
 @Composable
-fun PaymentMethodChip(
+fun RowScope.PaymentMethodChip(
     method: PaymentMethod,
     selected: Boolean,
     onClick: () -> Unit

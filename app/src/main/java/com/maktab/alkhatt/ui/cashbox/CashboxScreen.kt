@@ -36,7 +36,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CashboxScreen(onBack: () -> Unit) {
-    val viewModel: CashboxViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val viewModel: CashboxViewModel = org.koin.androidx.compose.koinViewModel()
+    val uiScope = rememberCoroutineScope()
 
     val cashbox by viewModel.cashboxFlow.collectAsState(initial = null)
     val movements by viewModel.movementsFlow.collectAsState(initial = emptyList())
@@ -160,7 +161,7 @@ fun CashboxScreen(onBack: () -> Unit) {
             partyRole = depositType,
             onDismiss = { showingDeposit = false },
             onSave = { amount, note ->
-                viewModel.addDeposit(depositType, 0, amount, note, true)
+                uiScope.launch { viewModel.addDeposit(depositType, 0, amount, note, true) }
                 showingDeposit = false
             }
         )
@@ -173,7 +174,7 @@ fun CashboxScreen(onBack: () -> Unit) {
             partyRole = depositType,
             onDismiss = { showingPayment = false },
             onSave = { amount, note ->
-                viewModel.addPayment(depositType, 0, amount, note, true)
+                uiScope.launch { viewModel.addPayment(depositType, 0, amount, note, true) }
                 showingPayment = false
             }
         )

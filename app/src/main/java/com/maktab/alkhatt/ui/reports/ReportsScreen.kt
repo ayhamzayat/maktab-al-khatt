@@ -37,7 +37,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReportsScreen(onBack: () -> Unit) {
-    val viewModel: ReportsViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val viewModel: ReportsViewModel = org.koin.androidx.compose.koinViewModel()
+    val uiScope = rememberCoroutineScope()
 
     val dailyReport by viewModel.dailyReportFlow.collectAsState(initial = null)
     val monthlyReport by viewModel.monthlyReportFlow.collectAsState(initial = null)
@@ -231,7 +232,7 @@ fun TypeStatRow(type: com.maktab.alkhatt.model.OperationType, stat: TransactionR
 }
 
 @Composable
-fun StatItem(label: String, value: String, icon: androidx.compose.ui.graphics.vector.ImageVector? = null, color: Color = androidx.compose.material3.MaterialTheme.colorScheme.onSurface) {
+fun RowScope.StatItem(label: String, value: String, icon: androidx.compose.ui.graphics.vector.ImageVector? = null, color: Color = androidx.compose.material3.MaterialTheme.colorScheme.onSurface) {
     Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
         icon?.let { Icon(it, contentDescription = "", tint = color, modifier = Modifier.size(20.dp)) }
         Spacer(Modifier.size(4.dp))
