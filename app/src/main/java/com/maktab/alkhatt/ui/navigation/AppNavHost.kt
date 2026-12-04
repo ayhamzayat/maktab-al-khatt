@@ -1,4 +1,13 @@
+
 package com.maktab.alkhatt.ui.navigation
+
+import androidx.navigation.NavController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.compose.runtime.Composable
 
 import com.maktab.alkhatt.ui.main.MainScreen
 import com.maktab.alkhatt.ui.welcome.WelcomeScreen
@@ -10,11 +19,6 @@ import com.maktab.alkhatt.ui.reports.ReportsScreen
 import com.maktab.alkhatt.ui.backup.BackupScreen
 import com.maktab.alkhatt.ui.pin.PinLockScreen
 import com.maktab.alkhatt.ui.transactions.TransactionsScreen
-import androidx.navigation.NavController
-import androidx.navigation.NavHost
-import androidx.navigation.composable
-import androidx.navigation.compose.NavGraphBuilder
-import androidx.navigation.compose.rememberNavController
 
 sealed class Screen(val route: String) {
     object Welcome : Screen("welcome")
@@ -29,59 +33,99 @@ sealed class Screen(val route: String) {
     object Settings : Screen("settings")
 }
 
-fun NavGraphBuilder.appNavGraph(
+fun androidx.navigation.NavGraphBuilder.appNavGraph(
+    navController: NavController,
     onWelcomeComplete: () -> Unit,
     onPinVerified: () -> Unit
 ) {
     composable(Screen.Welcome.route) {
         WelcomeScreen(onComplete = onWelcomeComplete)
     }
+
     composable(Screen.PinLock.route) {
         PinLockScreen(onVerified = onPinVerified)
     }
+
     composable(Screen.Main.route) {
         MainScreen(
             onNavigateToSale = { company, type ->
-                navController.navigate(Screen.Sale.route.replace("{company}", company.name).replace("{type}", type.name))
+                navController.navigate(
+                    Screen.Sale.route
+                        .replace("{company}", company.name)
+                        .replace("{type}", type.name)
+                )
             },
-            onNavigateToCustomers = { navController.navigate(Screen.Customers.route) },
-            onNavigateToCashbox = { navController.navigate(Screen.Cashbox.route) },
-            onNavigateToTransactions = { navController.navigate(Screen.Transactions.route) },
-            onNavigateToReports = { navController.navigate(Screen.Reports.route) },
-            onNavigateToBackup = { navController.navigate(Screen.Backup.route) },
-            onNavigateToSettings = { navController.navigate(Screen.Settings.route) }
+            onNavigateToCustomers = {
+                navController.navigate(Screen.Customers.route)
+            },
+            onNavigateToCashbox = {
+                navController.navigate(Screen.Cashbox.route)
+            },
+            onNavigateToTransactions = {
+                navController.navigate(Screen.Transactions.route)
+            },
+            onNavigateToReports = {
+                navController.navigate(Screen.Reports.route)
+            },
+            onNavigateToBackup = {
+                navController.navigate(Screen.Backup.route)
+            },
+            onNavigateToSettings = {
+                navController.navigate(Screen.Settings.route)
+            }
         )
     }
+
     composable(
         route = Screen.Sale.route,
         arguments = listOf(
-            androidx.navigation.navArgument("company") { type = androidx.navigation.NavType.StringType },
-            androidx.navigation.navArgument("type") { type = androidx.navigation.NavType.StringType }
+            navArgument("company") {
+                type = NavType.StringType
+            },
+            navArgument("type") {
+                type = NavType.StringType
+            }
         )
     ) { backStackEntry ->
-        val company = com.maktab.alkhatt.model.Company.valueOf(backStackEntry.getString()!!)
-        val type = com.maktab.alkhatt.model.OperationType.valueOf(backStackEntry.getString()!!)
+
+        val companyName =
+            backStackEntry.arguments?.getString("company")
+                ?: return@composable
+
+        val operationType =
+            backStackEntry.arguments?.getString("type")
+                ?: return@composable
+
+        val company = com.maktab.alkhatt.model.Company.valueOf(companyName)
+        val type = com.maktab.alkhatt.model.OperationType.valueOf(operationType)
+
         SaleScreen(
             company = company,
             type = type,
             onBack = { navController.popBackStack() }
         )
     }
+
     composable(Screen.Customers.route) {
         CustomersScreen(onBack = { navController.popBackStack() })
     }
+
     composable(Screen.Cashbox.route) {
         CashboxScreen(onBack = { navController.popBackStack() })
     }
+
     composable(Screen.Transactions.route) {
         TransactionsScreen(onBack = { navController.popBackStack() })
     }
+
     composable(Screen.Reports.route) {
         ReportsScreen(onBack = { navController.popBackStack() })
     }
+
     composable(Screen.Backup.route) {
         BackupScreen(onBack = { navController.popBackStack() })
     }
+
     composable(Screen.Settings.route) {
         SettingsScreen(onBack = { navController.popBackStack() })
     }
@@ -92,13 +136,26 @@ fun AppNavHost(
     navController: NavController = rememberNavController(),
     startDestination: String = Screen.Welcome.route
 ) {
-    NavHost(navController, startDestination) {
-        var welcomeComplete by remember { mutableStateOf(false) }
-        var pinVerified by remember { mutableStateOf(false) }
-
+    NavHost(
+        navController = navController,
+        startDestination = startDestination
+    ) {
         appNavGraph(
-            onWelcomeComplete = { welcomeComplete = true },
-            onPinVerified = { pinVerified = true }
+            navController = navController,
+            onWelcomeComplete = {
+                navController.navigate(Screen.PinLock.route) {
+                    popUpTo(Screen.Welcome.route) {
+                        inclusive = true
+                    }
+                }
+            },
+            onPinVerified = {
+                navController.navigate(Screen.Main.route) {
+                    popUpTo(Screen.PinLock.route) {
+                        inclusive = true
+                    }
+                }
+            }
         )
     }
 }
