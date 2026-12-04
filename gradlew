@@ -1,5 +1,4 @@
-#!/bin/sh
-#
+#!/usr/bin/env bash#
 # Gradle start up script for UN*X
 #
 # This script is executed by the Gradle wrapper.
