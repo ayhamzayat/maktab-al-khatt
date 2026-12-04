@@ -99,7 +99,7 @@ data class Cashbox(
 
 @Entity(tableName = "ussd_templates")
 data class UssdTemplate(
-    @PrimaryKey val operationKey: String,
+    @PrimaryKey @ColumnInfo(name = "operation_key") val operationKey: String,
     @ColumnInfo(name = "template") val template: String,
     @ColumnInfo(name = "updated_at") val updatedAt: Instant = Instant.now()
 )
