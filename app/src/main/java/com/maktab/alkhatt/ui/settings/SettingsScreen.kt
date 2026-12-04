@@ -156,17 +156,10 @@ fun SettingsScreen(onBack: () -> Unit) {
                         title = "طريقة التنفيذ",
                         subtitle = if (executionMode == "direct") "تنفيذ مباشر (USSD)" else "فتح قائمة الاتصال",
                         trailing = {
-                            androidx.compose.material3.MenuAnchor { anchor ->
-                                androidx.compose.material3.Text(
-                                    text = if (executionMode == "direct") "تنفيذ مباشر" else "فتح قائمة الاتصال",
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(16.dp)
-                                        .height(48.dp)
-                                        .background(MaktabTheme.colorScheme.surface)
-                                        .clickable { /* show menu */ }
-                                        .wrapContentSize(Alignment.CenterStart)
-                                )
+                            TextButton(onClick = {
+                                viewModel.setExecutionMode(if (executionMode == "direct") "dial" else "direct")
+                            }) {
+                                Text(if (executionMode == "direct") "تنفيذ مباشر" else "فتح قائمة الاتصال")
                             }
                         }
                     )

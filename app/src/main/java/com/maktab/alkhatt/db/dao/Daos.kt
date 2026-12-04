@@ -139,6 +139,9 @@ interface TransactionDao {
     @Query("SELECT * FROM transactions ORDER BY created_at DESC LIMIT :limit OFFSET :offset")
     suspend fun getRecent(limit: Int, offset: Int): List<Transaction>
 
+    @Query("SELECT * FROM transactions ORDER BY created_at DESC LIMIT :limit")
+    fun getRecentFlow(limit: Int): Flow<List<Transaction>>
+
     @Query("SELECT * FROM transactions WHERE account_id = :accountId ORDER BY created_at DESC")
     fun getByAccountId(accountId: Long): Flow<List<Transaction>>
 
@@ -306,6 +309,12 @@ interface BackupHistoryDao {
 
     @Query("SELECT * FROM backup_history ORDER BY created_at DESC")
     suspend fun getAll(): List<BackupHistory>
+
+    @Query("SELECT * FROM backup_history ORDER BY created_at DESC LIMIT :limit")
+    suspend fun getRecent(limit: Int): List<BackupHistory>
+
+    @Query("SELECT created_at FROM backup_history WHERE type = :type ORDER BY created_at DESC LIMIT 1")
+    suspend fun getLastBackupTime(type: String): Instant?
 
     @Query("DELETE FROM backup_history WHERE id = :id")
     suspend fun delete(id: Long): Int

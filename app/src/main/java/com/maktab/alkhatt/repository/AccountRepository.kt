@@ -1,5 +1,7 @@
 package com.maktab.alkhatt.repository
 
+import kotlinx.coroutines.flow.*
+import com.maktab.alkhatt.datastore.SettingsDataStore
 import com.maktab.alkhatt.db.MaktabDatabase
 import com.maktab.alkhatt.db.dao.*
 import com.maktab.alkhatt.model.*
@@ -7,6 +9,7 @@ import com.maktab.alkhatt.utils.PhoneValidator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.time.Instant
@@ -86,7 +89,7 @@ class AccountRepository @Inject constructor(
     suspend fun deleteCustomer(id: Long): Result<Unit> = withContext(Dispatchers.IO) {
         try {
             savedNumberDao.deleteByAccountId(id)
-            accountDao.delete(Account(id = id))
+            accountDao.getById(id)?.let { accountDao.delete(it) }
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)

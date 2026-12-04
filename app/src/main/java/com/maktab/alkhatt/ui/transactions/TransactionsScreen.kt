@@ -130,7 +130,7 @@ fun TransactionItem(transaction: Transaction) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(statusIcon, contentDescription = "", tint = statusColor, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.size(8.dp))
-                    Text(transaction.status.name, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = statusColor)
+                    Text(transaction.status.displayName, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = statusColor)
                 }
                 Text(formatDateTime(transaction.createdAt), fontSize = 12.sp, color = MaktabTheme.colorScheme.onSurfaceVariant)
             }
@@ -139,7 +139,7 @@ fun TransactionItem(transaction: Transaction) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("${transaction.company.name} - ${transaction.operationType.name}", fontSize = 14.sp, color = MaktabTheme.colorScheme.onSurfaceVariant)
+                Text("${transaction.company.displayName} - ${transaction.operationType.displayName}", fontSize = 14.sp, color = MaktabTheme.colorScheme.onSurfaceVariant)
                 Text("${formatCurrency(transaction.amount)} ل.س", fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.size(4.dp))

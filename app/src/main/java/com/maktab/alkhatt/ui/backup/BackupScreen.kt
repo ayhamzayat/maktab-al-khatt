@@ -121,7 +121,7 @@ fun BackupScreen(onBack: () -> Unit) {
                         colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = MaktabTheme.colorScheme.primary)
                     ) {
                         if (exporting) {
-                            androidx.compose.material.icons.filled.ProgressIndicator.Default
+                            CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaktabTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
                         } else {
                             Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Default.FileDownload, contentDescription = "", tint = MaktabTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))

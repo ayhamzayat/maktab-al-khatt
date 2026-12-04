@@ -189,7 +189,7 @@ fun CompanyStatRow(company: com.maktab.alkhatt.model.Company, stat: TransactionR
         )
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(company.name, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = when (company) {
+            Text(company.displayName, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = when (company) {
                 com.maktab.alkhatt.model.Company.SYRIATEL -> MaktabTheme.colorScheme.primary
                 com.maktab.alkhatt.model.Company.MTN -> Color(0xFFFFC107)
             })
@@ -216,7 +216,7 @@ fun TypeStatRow(type: com.maktab.alkhatt.model.OperationType, stat: TransactionR
         )
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(type.name, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(type.displayName, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)

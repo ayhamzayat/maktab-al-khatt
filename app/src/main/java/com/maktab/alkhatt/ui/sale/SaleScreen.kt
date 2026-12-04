@@ -62,7 +62,7 @@ fun SaleScreen(
         verticalArrangement = Arrangement.Top
     ) {
         androidx.compose.material3.TopAppBar(
-            title = { Text("${company.name} - ${type.name}", fontWeight = FontWeight.Bold) },
+            title = { Text("${company.displayName} - ${type.displayName}", fontWeight = FontWeight.Bold) },
             navigationIcon = {
                 IconButton(onClick = onBack) {
                     Icon(Icons.Default.ArrowBack, contentDescription = "رجوع")
@@ -184,30 +184,13 @@ fun SaleScreen(
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text("الزبون", fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.size(8.dp))
-                    androidx.compose.material3.DropdownMenu(
-                        expanded = selectedAccountId > 0,
-                        onDismissRequest = { },
-                        // Simplified - would use a proper dropdown in real implementation
-                    ) {
-                        // Dropdown items would go here
-                    }
-                    androidx.compose.material3.MenuAnchor { anchor ->
-                        androidx.compose.material3.Text(
-                            text = accounts.firstOrNull { it.id == selectedAccountId }?.name ?: "اختر الزبون",
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp)
-                                .height(56.dp)
-                                .background(MaktabTheme.colorScheme.surface)
-                                .clickable {
-                                    // Show dropdown
-                                }
-                                .wrapContentSize(Alignment.CenterStart),
-                            style = androidx.compose.material3.Typography.bodyLarge
-                        )
-                    }
+                    Text(
+                        text = accounts.firstOrNull { it.id == selectedAccountId }?.name ?: "اختر الزبون",
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.padding(vertical = 8.dp)
+                    )
                     // Simplified account selection
-                    androidx.compose.foundation.lazy.LazyColumn {
+                    androidx.compose.foundation.lazy.LazyColumn(modifier = Modifier.heightIn(max = 240.dp)) {
                         items(accounts) { account ->
                             androidx.compose.material3.ListItem(
                                 headlineContent = { Text(account.name) },
@@ -216,11 +199,10 @@ fun SaleScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .background(if (selectedAccountId == account.id) MaktabTheme.colorScheme.primaryContainer else MaktabTheme.colorScheme.surface)
-                                    .fillMaxWidth(),
-                                onClick = {
-                                    selectedAccountId = account.id
-                                    viewModel.setAccount(account.id)
-                                }
+                                    .clickable {
+                                        selectedAccountId = account.id
+                                        viewModel.setAccount(account.id)
+                                    }
                             )
                         }
                     }
@@ -271,7 +253,7 @@ fun SaleScreen(
                     )
                 ) {
                     if (isProcessing) {
-                        androidx.compose.material.icons.filled.ProgressIndicator.Default
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaktabTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
                     } else {
                         Text("تأكيد وتنفيذ", fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     }
@@ -317,7 +299,7 @@ fun DenominationChip(
         colors = androidx.compose.material3.CardDefaults.cardColors(
             containerColor = if (selected) MaktabTheme.colorScheme.primaryContainer else MaktabTheme.colorScheme.surface
         ),
-        border = if (selected) androidx.compose.ui.graphics.Stroke(2.dp, MaktabTheme.colorScheme.primary) else null
+        border = if (selected) BorderStroke(2.dp, MaktabTheme.colorScheme.primary) else null
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(8.dp),
@@ -351,14 +333,14 @@ fun PaymentMethodChip(
         colors = androidx.compose.material3.CardDefaults.cardColors(
             containerColor = if (selected) MaktabTheme.colorScheme.primaryContainer else MaktabTheme.colorScheme.surface
         ),
-        border = if (selected) androidx.compose.ui.graphics.Stroke(2.dp, MaktabTheme.colorScheme.primary) else null
+        border = if (selected) BorderStroke(2.dp, MaktabTheme.colorScheme.primary) else null
     ) {
         Row(
             modifier = Modifier.fillMaxSize().padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
-            Text(method.name, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = if (selected) MaktabTheme.colorScheme.primary else MaktabTheme.colorScheme.onSurface)
+            Text(method.displayName, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = if (selected) MaktabTheme.colorScheme.primary else MaktabTheme.colorScheme.onSurface)
         }
     }
 }
@@ -378,12 +360,12 @@ fun ConfirmationDialog(
         text = {
             Column(modifier = Modifier.padding(16.dp).width(300.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ConfirmationRow("الرقم", transaction.phoneNumber)
-                ConfirmationRow("الشركة", transaction.company.name)
-                ConfirmationRow("النوع", transaction.operationType.name)
+                ConfirmationRow("الشركة", transaction.company.displayName)
+                ConfirmationRow("النوع", transaction.operationType.displayName)
                 ConfirmationRow("المبلغ", "${formatCurrency(transaction.amount)} ل.س")
                 ConfirmationRow("العمولة", "${formatCurrency(transaction.commissionAmount)} ل.س (${commissionRate}%)")
                 ConfirmationRow("الزبون", "زبون") // Would get from account
-                ConfirmationRow("الدفع", transaction.paymentMethod.name)
+                ConfirmationRow("الدفع", transaction.paymentMethod.displayName)
             }
         },
         confirmButton = {

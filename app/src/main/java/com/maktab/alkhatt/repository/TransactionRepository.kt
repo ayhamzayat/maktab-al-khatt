@@ -1,11 +1,15 @@
 package com.maktab.alkhatt.repository
 
+import kotlinx.coroutines.flow.*
+import com.maktab.alkhatt.datastore.SettingsDataStore
 import com.maktab.alkhatt.db.MaktabDatabase
 import com.maktab.alkhatt.db.dao.*
 import com.maktab.alkhatt.model.*
+import com.maktab.alkhatt.utils.PhoneValidator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.time.Instant
@@ -278,6 +282,7 @@ class TransactionRepository @Inject constructor(
                 when (movementType) {
                     MovementType.RECEIPT, MovementType.SALE_CASH -> cashboxDao.adjustBalance(amount, Instant.now())
                     MovementType.PAYMENT, MovementType.PURCHASE_CASH -> cashboxDao.adjustBalance(-amount, Instant.now())
+                    else -> Unit
                 }
             }
             Result.success(id)
@@ -286,7 +291,7 @@ class TransactionRepository @Inject constructor(
         }
     }
 
-    fun getTransactionsFlow(): Flow<List<Transaction>> = transactionDao.getRecent(100, 0).asFlow()
+    fun getTransactionsFlow(): Flow<List<Transaction>> = transactionDao.getRecentFlow(100)
 
     fun getTransactionsByAccount(accountId: Long): Flow<List<Transaction>> = transactionDao.getByAccountId(accountId)
 

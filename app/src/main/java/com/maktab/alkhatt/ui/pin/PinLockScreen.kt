@@ -51,7 +51,7 @@ fun PinLockScreen(onVerified: () -> Unit) {
         Spacer(Modifier.size(32.dp))
 
         Icon(
-            imageVector = androidx.compose.material.icons.filled.Lock.Default,
+            imageVector = Icons.Default.Lock,
             contentDescription = "قفل",
             tint = MaktabTheme.colorScheme.primary,
             modifier = Modifier.size(64.dp)

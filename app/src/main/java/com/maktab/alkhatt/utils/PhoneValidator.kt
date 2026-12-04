@@ -1,5 +1,7 @@
 package com.maktab.alkhatt.utils
 
+import com.maktab.alkhatt.model.Company
+
 object PhoneValidator {
 
     private val SYRIATEL_PREFIXES = setOf("093", "094", "095", "096", "098", "099")

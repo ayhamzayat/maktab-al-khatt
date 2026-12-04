@@ -106,7 +106,7 @@ fun WelcomeScreen(onComplete: () -> Unit) {
                         onValueChange = { commissionRate = it.filter { it.isDigit() }.take(3) },
                         modifier = Modifier.width(100.dp),
                         singleLine = true,
-                        keyboardOptions = androidx.compose.ui.text.input.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number)
+                        keyboardOptions = KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number)
                     )
                 }
 
