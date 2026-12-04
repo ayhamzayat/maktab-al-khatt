@@ -85,6 +85,9 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation("androidx.datastore:datastore-preferences-rxjava3:1.1.1")
 
+    // Injection annotations used by repositories and ViewModels
+    implementation("javax.inject:javax.inject:1")
+
     // Koin for DI
     implementation("io.insert-koin:koin-android:3.5.6")
     implementation("io.insert-koin:koin-androidx-compose:3.5.6")
