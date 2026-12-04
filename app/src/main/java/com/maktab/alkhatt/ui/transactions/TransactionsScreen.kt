@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
@@ -41,7 +40,7 @@ import kotlinx.coroutines.launch
 fun TransactionsScreen(onBack: () -> Unit) {
     val viewModel: TransactionsViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 
-    val transactions by viewModel.transactionsFlow.observeAsState(initial = emptyList())
+    val transactions by viewModel.transactionsFlow.collectAsState(initial = emptyList())
 
     Column(
         modifier = Modifier.fillMaxSize(),

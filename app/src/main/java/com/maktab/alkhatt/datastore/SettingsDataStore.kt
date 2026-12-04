@@ -1,20 +1,20 @@
 package com.maktab.alkhatt.datastore
 
 import android.content.Context
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.PreferencesKeys
-import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.doublePreferencesKey
+import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
-import androidx.datastore.preferences.core.doublePreferencesKey
-import androidx.datastore.preferences.rxjava3.RxDataStore
-import androidx.datastore.preferences.rxjava3.RxPreferenceDataStoreBuilder
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
 import com.maktab.alkhatt.model.Company
 import com.maktab.alkhatt.model.OperationType
-import io.reactivex.rxjava3.core.Flowable
-import io.reactivex.rxjava3.core.Single
-import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 
 object SettingsKeys {
     val DEMO_MODE = booleanPreferencesKey("demo_mode")
@@ -39,8 +39,10 @@ object SettingsKeys {
         stringPreferencesKey("denom_${company.name}_${type.name}_$value")
 }
 
+private val Context.maktabSettings: DataStore<Preferences> by preferencesDataStore(name = "maktab_settings")
+
 class SettingsDataStore private constructor(
-    private val dataStore: RxDataStore
+    private val dataStore: DataStore<Preferences>
 ) {
 
     companion object {
@@ -48,110 +50,118 @@ class SettingsDataStore private constructor(
 
         fun getInstance(context: Context): SettingsDataStore {
             return INSTANCE ?: synchronized(this) {
-                val dataStore = RxPreferenceDataStoreBuilder(context, "maktab_settings").build()
-                SettingsDataStore(dataStore)
+                INSTANCE ?: SettingsDataStore(context.applicationContext.maktabSettings).also { INSTANCE = it }
             }
         }
     }
 
-    val demoMode: Flowable<Boolean> = dataStore.data
+    val demoMode: Flow<Boolean> = dataStore.data
         .map { it[SettingsKeys.DEMO_MODE] ?: true }
 
-    val commissionRate: Flowable<Double> = dataStore.data
+    val commissionRate: Flow<Double> = dataStore.data
         .map { it[SettingsKeys.COMMISSION_RATE] ?: 2.0 }
 
-    val commissionNumber: Flowable<String> = dataStore.data
+    val commissionNumber: Flow<String> = dataStore.data
         .map { it[SettingsKeys.COMMISSION_NUMBER] ?: "" }
 
-    val syriatelSimSlot: Flowable<Int> = dataStore.data
+    val syriatelSimSlot: Flow<Int> = dataStore.data
         .map { it[SettingsKeys.SYRIATEL_SIM_SLOT] ?: 0 }
 
-    val mtnSimSlot: Flowable<Int> = dataStore.data
+    val mtnSimSlot: Flow<Int> = dataStore.data
         .map { it[SettingsKeys.MTN_SIM_SLOT] ?: 1 }
 
-    val executionMode: Flowable<String> = dataStore.data
+    val executionMode: Flow<String> = dataStore.data
         .map { it[SettingsKeys.EXECUTION_MODE] ?: "direct" }
 
-    val pinEnabled: Flowable<Boolean> = dataStore.data
+    val pinEnabled: Flow<Boolean> = dataStore.data
         .map { it[SettingsKeys.PIN_ENABLED] ?: false }
 
-    val pinHash: Flowable<String?> = dataStore.data
+    val pinHash: Flow<String?> = dataStore.data
         .map { it[SettingsKeys.PIN_HASH] }
 
-    val defaultDebtLimit: Flowable<Long> = dataStore.data
+    val defaultDebtLimit: Flow<Long> = dataStore.data
         .map { it[SettingsKeys.DEFAULT_DEBT_LIMIT] ?: 0L }
 
-    val usdRate: Flowable<Double> = dataStore.data
+    val usdRate: Flow<Double> = dataStore.data
         .map { it[SettingsKeys.USD_RATE] ?: 0.0 }
 
-    val tryRate: Flowable<Double> = dataStore.data
+    val tryRate: Flow<Double> = dataStore.data
         .map { it[SettingsKeys.TRY_RATE] ?: 0.0 }
 
-    val welcomeCompleted: Flowable<Boolean> = dataStore.data
+    val welcomeCompleted: Flow<Boolean> = dataStore.data
         .map { it[SettingsKeys.WELCOME_COMPLETED] ?: false }
 
-    val termsAccepted: Flowable<Boolean> = dataStore.data
+    val termsAccepted: Flow<Boolean> = dataStore.data
         .map { it[SettingsKeys.TERMS_ACCEPTED] ?: false }
 
+    val lastBackupTime: Flow<Long> = dataStore.data
+        .map { it[SettingsKeys.LAST_BACKUP_TIME] ?: 0L }
+
+    suspend fun getLastBackupTime(): Long = lastBackupTime.first()
+
+    suspend fun setLastBackupTime(time: Long) {
+        dataStore.edit { it[SettingsKeys.LAST_BACKUP_TIME] = time }
+    }
+
     suspend fun setDemoMode(enabled: Boolean) {
-        dataStore.updateDataAsync { it.putBoolean(SettingsKeys.DEMO_MODE, enabled) }.await()
+        dataStore.edit { it[SettingsKeys.DEMO_MODE] = enabled }
     }
 
     suspend fun setCommissionRate(rate: Double) {
-        dataStore.updateDataAsync { it.putDouble(SettingsKeys.COMMISSION_RATE, rate) }.await()
+        dataStore.edit { it[SettingsKeys.COMMISSION_RATE] = rate }
     }
 
     suspend fun setCommissionNumber(number: String) {
-        dataStore.updateDataAsync { it.putString(SettingsKeys.COMMISSION_NUMBER, number) }.await()
+        dataStore.edit { it[SettingsKeys.COMMISSION_NUMBER] = number }
     }
 
     suspend fun setSyriatelSimSlot(slot: Int) {
-        dataStore.updateDataAsync { it.putInt(SettingsKeys.SYRIATEL_SIM_SLOT, slot) }.await()
+        dataStore.edit { it[SettingsKeys.SYRIATEL_SIM_SLOT] = slot }
     }
 
     suspend fun setMtnSimSlot(slot: Int) {
-        dataStore.updateDataAsync { it.putInt(SettingsKeys.MTN_SIM_SLOT, slot) }.await()
+        dataStore.edit { it[SettingsKeys.MTN_SIM_SLOT] = slot }
     }
 
     suspend fun setExecutionMode(mode: String) {
-        dataStore.updateDataAsync { it.putString(SettingsKeys.EXECUTION_MODE, mode) }.await()
+        dataStore.edit { it[SettingsKeys.EXECUTION_MODE] = mode }
     }
 
     suspend fun setPinEnabled(enabled: Boolean) {
-        dataStore.updateDataAsync { it.putBoolean(SettingsKeys.PIN_ENABLED, enabled) }.await()
+        dataStore.edit { it[SettingsKeys.PIN_ENABLED] = enabled }
     }
 
     suspend fun setPinHash(hash: String?) {
-        dataStore.updateDataAsync { prefs ->
-            hash?.let { prefs.putString(SettingsKeys.PIN_HASH, it) } ?: prefs.remove(SettingsKeys.PIN_HASH)
-        }.await()
+        dataStore.edit { prefs ->
+            if (hash != null) prefs[SettingsKeys.PIN_HASH] = hash else prefs.remove(SettingsKeys.PIN_HASH)
+        }
     }
 
     suspend fun setDefaultDebtLimit(limit: Long) {
-        dataStore.updateDataAsync { it.putLong(SettingsKeys.DEFAULT_DEBT_LIMIT, limit) }.await()
+        dataStore.edit { it[SettingsKeys.DEFAULT_DEBT_LIMIT] = limit }
     }
 
     suspend fun setUsdRate(rate: Double) {
-        dataStore.updateDataAsync { it.putDouble(SettingsKeys.USD_RATE, rate) }.await()
+        dataStore.edit { it[SettingsKeys.USD_RATE] = rate }
     }
 
     suspend fun setTryRate(rate: Double) {
-        dataStore.updateDataAsync { it.putDouble(SettingsKeys.TRY_RATE, rate) }.await()
+        dataStore.edit { it[SettingsKeys.TRY_RATE] = rate }
     }
 
     suspend fun setWelcomeCompleted(completed: Boolean) {
-        dataStore.updateDataAsync { it.putBoolean(SettingsKeys.WELCOME_COMPLETED, completed) }.await()
+        dataStore.edit { it[SettingsKeys.WELCOME_COMPLETED] = completed }
     }
 
     suspend fun setTermsAccepted(accepted: Boolean) {
-        dataStore.updateDataAsync { it.putBoolean(SettingsKeys.TERMS_ACCEPTED, accepted) }.await()
+        dataStore.edit { it[SettingsKeys.TERMS_ACCEPTED] = accepted }
     }
 
     suspend fun setUssdTemplate(company: Company, type: OperationType, template: String) {
-        dataStore.updateDataAsync { it.putString(SettingsKeys.ussdTemplateKey(company, type), template) }.await()
+        dataStore.edit { it[SettingsKeys.ussdTemplateKey(company, type)] = template }
     }
 
-    fun getUssdTemplate(company: Company, type: OperationType): Flowable<String> {
+    fun getUssdTemplate(company: Company, type: OperationType): Flow<String> {
         return dataStore.data
             .map { it[SettingsKeys.ussdTemplateKey(company, type)] ?: getDefaultUssdTemplate(company, type) }
     }
@@ -171,23 +181,23 @@ class SettingsDataStore private constructor(
     suspend fun setDenomination(company: Company, type: OperationType, value: Long, salePrice: Long, cost: Long, active: Boolean) {
         val key = SettingsKeys.denominationKey(company, type, value)
         val data = "$salePrice,$cost,$active"
-        dataStore.updateDataAsync { it.putString(key, data) }.await()
+        dataStore.edit { it[key] = data }
     }
 
-    fun getDenominations(company: Company, type: OperationType): Flowable<Map<Long, Triple<Long, Long, Boolean>>> {
+    fun getDenominations(company: Company, type: OperationType): Flow<Map<Long, Triple<Long, Long, Boolean>>> {
         return dataStore.data.map { prefs ->
             val result = mutableMapOf<Long, Triple<Long, Long, Boolean>>()
-            prefs.entries.forEach { entry ->
-                val key = entry.key
-                val prefix = "denom_${company.name}_${type.name}_"
-                if (key.startsWith(prefix)) {
+            val prefix = "denom_${company.name}_${type.name}_"
+            prefs.asMap().forEach { (prefKey, prefValue) ->
+                val key = prefKey.name
+                if (key.startsWith(prefix) && prefValue is String) {
                     val valueStr = key.substring(prefix.length)
                     valueStr.toLongOrNull()?.let { value ->
-                        val parts = entry.value.split(",")
+                        val parts = prefValue.split(",")
                         if (parts.size == 3) {
                             val salePrice = parts[0].toLongOrNull() ?: 0L
                             val cost = parts[1].toLongOrNull() ?: 0L
-                            val active = parts[2].toBooleanOrNull() ?: false
+                            val active = parts[2].toBooleanStrictOrNull() ?: false
                             result[value] = Triple(salePrice, cost, active)
                         }
                     }

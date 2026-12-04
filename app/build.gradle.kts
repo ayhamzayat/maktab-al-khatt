@@ -89,7 +89,6 @@ dependencies {
 
     // DataStore
     implementation("androidx.datastore:datastore-preferences:1.1.1")
-    implementation("androidx.datastore:datastore-preferences-rxjava3:1.1.1")
 
     // Injection annotations used by repositories and ViewModels
     implementation("javax.inject:javax.inject:1")

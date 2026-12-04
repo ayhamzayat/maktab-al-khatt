@@ -11,7 +11,6 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
@@ -34,8 +33,8 @@ import kotlinx.coroutines.launch
 fun CustomersScreen(onBack: () -> Unit) {
     val viewModel: CustomersViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 
-    val customers by viewModel.customersFlow.observeAsState(initial = emptyList())
-    val generalCustomer by viewModel.generalCustomerFlow.observeAsState(initial = null)
+    val customers by viewModel.customersFlow.collectAsState(initial = emptyList())
+    val generalCustomer by viewModel.generalCustomerFlow.collectAsState(initial = null)
 
     var searchQuery by remember { mutableStateOf("") }
     var showingAddCustomer by remember { mutableStateOf(false) }

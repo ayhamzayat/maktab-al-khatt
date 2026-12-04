@@ -11,7 +11,6 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
@@ -48,11 +47,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaktabTheme {
                 val navController = rememberNavController()
-                val welcomeComplete by mainViewModel.welcomeCompleted.observeAsState(initial = false)
-                val demoMode by mainViewModel.demoModeFlow.observeAsState(initial = true)
-                val pinEnabled by pinLockViewModel.pinEnabled.observeAsState(initial = false)
-                val pinVerified by pinLockViewModel.pinVerified.observeAsState(initial = false)
-                val requiresPinEntry by pinLockViewModel.requiresPinEntry.observeAsState(initial = false)
+                val welcomeComplete by mainViewModel.welcomeCompleted.collectAsState(initial = false)
+                val demoMode by mainViewModel.demoModeFlow.collectAsState(initial = true)
+                val pinEnabled by pinLockViewModel.pinEnabled.collectAsState(initial = false)
+                val pinVerified by pinLockViewModel.pinVerified.collectAsState(initial = false)
+                val requiresPinEntry by pinLockViewModel.requiresPinEntry.collectAsState(initial = false)
 
                 AppNavHost(
                     navController = navController,

@@ -11,7 +11,6 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
@@ -34,16 +33,16 @@ import kotlinx.coroutines.launch
 fun SettingsScreen(onBack: () -> Unit) {
     val viewModel: SettingsViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 
-    val demoMode by viewModel.demoMode.observeAsState(initial = true)
-    val commissionRate by viewModel.commissionRate.observeAsState(initial = 2.0)
-    val commissionNumber by viewModel.commissionNumber.observeAsState(initial = "")
-    val syriatelSimSlot by viewModel.syriatelSimSlot.observeAsState(initial = 0)
-    val mtnSimSlot by viewModel.mtnSimSlot.observeAsState(initial = 1)
-    val executionMode by viewModel.executionMode.observeAsState(initial = "direct")
-    val pinEnabled by viewModel.pinEnabled.observeAsState(initial = false)
-    val defaultDebtLimit by viewModel.defaultDebtLimit.observeAsState(initial = 0L)
-    val usdRate by viewModel.usdRate.observeAsState(initial = 0.0)
-    val tryRate by viewModel.tryRate.observeAsState(initial = 0.0)
+    val demoMode by viewModel.demoMode.collectAsState(initial = true)
+    val commissionRate by viewModel.commissionRate.collectAsState(initial = 2.0)
+    val commissionNumber by viewModel.commissionNumber.collectAsState(initial = "")
+    val syriatelSimSlot by viewModel.syriatelSimSlot.collectAsState(initial = 0)
+    val mtnSimSlot by viewModel.mtnSimSlot.collectAsState(initial = 1)
+    val executionMode by viewModel.executionMode.collectAsState(initial = "direct")
+    val pinEnabled by viewModel.pinEnabled.collectAsState(initial = false)
+    val defaultDebtLimit by viewModel.defaultDebtLimit.collectAsState(initial = 0L)
+    val usdRate by viewModel.usdRate.collectAsState(initial = 0.0)
+    val tryRate by viewModel.tryRate.collectAsState(initial = 0.0)
 
     var commissionRateText by remember { mutableStateOf(commissionRate.toString()) }
     var commissionNumberText by remember { mutableStateOf(commissionNumber) }
@@ -355,7 +354,7 @@ fun SimSlotSelector(selectedSlot: Int, onSlotChange: (Int) -> Unit) {
 
 @Composable
 fun UssdTemplatesSection(viewModel: SettingsViewModel) {
-    val templates by viewModel.ussdTemplates.observeAsState(initial = emptyMap())
+    val templates by viewModel.ussdTemplates.collectAsState(initial = emptyMap())
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         templates.entries.forEach { entry ->
@@ -422,7 +421,7 @@ fun UssdTemplateRow(label: String, template: String, onSave: (String) -> Unit) {
 
 @Composable
 fun DenominationsSection(viewModel: SettingsViewModel) {
-    val denominations by viewModel.denominations.observeAsState(initial = emptyMap())
+    val denominations by viewModel.denominations.collectAsState(initial = emptyMap())
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         denominations.entries.forEach { entry ->

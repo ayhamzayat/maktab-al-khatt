@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
@@ -46,9 +45,9 @@ fun MainScreen(
 ) {
     val viewModel: MainViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 
-    val cashbox by viewModel.cashboxFlow.observeAsState(initial = null)
-    val demoMode by viewModel.demoModeFlow.observeAsState(initial = true)
-    val pendingCommission by viewModel.pendingCommissionFlow.observeAsState(initial = 0L)
+    val cashbox by viewModel.cashboxFlow.collectAsState(initial = null)
+    val demoMode by viewModel.demoModeFlow.collectAsState(initial = true)
+    val pendingCommission by viewModel.pendingCommissionFlow.collectAsState(initial = 0L)
 
     val operations = listOf(
         OperationItem("وحدات سيرياتيل", Icons.Default.Dashboard, MaktabTheme.colorScheme.primary) { onNavigateToSale(Company.SYRIATEL, OperationType.UNITS) },

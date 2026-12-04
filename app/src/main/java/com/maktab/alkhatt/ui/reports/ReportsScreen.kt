@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
@@ -40,11 +39,11 @@ import kotlinx.coroutines.launch
 fun ReportsScreen(onBack: () -> Unit) {
     val viewModel: ReportsViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 
-    val dailyReport by viewModel.dailyReportFlow.observeAsState(initial = null)
-    val monthlyReport by viewModel.monthlyReportFlow.observeAsState(initial = null)
-    val periodStats by viewModel.periodStatsFlow.observeAsState(initial = null)
-    val startDate by viewModel.startDate.observeAsState(initial = Instant.now())
-    val endDate by viewModel.endDate.observeAsState(initial = Instant.now())
+    val dailyReport by viewModel.dailyReportFlow.collectAsState(initial = null)
+    val monthlyReport by viewModel.monthlyReportFlow.collectAsState(initial = null)
+    val periodStats by viewModel.periodStatsFlow.collectAsState(initial = null)
+    val startDate by viewModel.startDate.collectAsState(initial = Instant.now())
+    val endDate by viewModel.endDate.collectAsState(initial = Instant.now())
 
     Column(
         modifier = Modifier.fillMaxSize(),

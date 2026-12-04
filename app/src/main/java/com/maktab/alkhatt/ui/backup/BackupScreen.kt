@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
@@ -41,10 +40,10 @@ import kotlinx.coroutines.launch
 fun BackupScreen(onBack: () -> Unit) {
     val viewModel: BackupViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 
-    val exporting by viewModel.exporting.observeAsState(initial = false)
-    val importing by viewModel.importing.observeAsState(initial = false)
-    val showReminder by viewModel.showReminder.observeAsState(initial = false)
-    val backupHistory by viewModel.backupHistory.observeAsState(initial = emptyList())
+    val exporting by viewModel.exporting.collectAsState(initial = false)
+    val importing by viewModel.importing.collectAsState(initial = false)
+    val showReminder by viewModel.showReminder.collectAsState(initial = false)
+    val backupHistory by viewModel.backupHistory.collectAsState(initial = emptyList())
 
     var showingImportPicker by remember { mutableStateOf(false) }
 

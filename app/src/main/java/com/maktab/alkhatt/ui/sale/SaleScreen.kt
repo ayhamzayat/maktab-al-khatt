@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
@@ -42,11 +41,11 @@ fun SaleScreen(
 ) {
     val viewModel: SaleViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 
-    val denominations by viewModel.denominations.observeAsState(initial = emptyList())
-    val accounts by viewModel.accounts.observeAsState(initial = emptyList())
-    val validationError by viewModel.validationError.observeAsState(initial = null)
-    val isProcessing by viewModel.isProcessing.observeAsState(initial = false)
-    val result by viewModel.result.observeAsState(initial = null)
+    val denominations by viewModel.denominations.collectAsState(initial = emptyList())
+    val accounts by viewModel.accounts.collectAsState(initial = emptyList())
+    val validationError by viewModel.validationError.collectAsState(initial = null)
+    val isProcessing by viewModel.isProcessing.collectAsState(initial = false)
+    val result by viewModel.result.collectAsState(initial = null)
 
     var phoneNumber by remember { mutableStateOf("") }
     var amount by remember { mutableStateOf("") }

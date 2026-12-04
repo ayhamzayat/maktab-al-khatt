@@ -11,7 +11,6 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
@@ -34,9 +33,9 @@ fun PinLockScreen(onVerified: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     val viewModel: PinLockViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 
-    val pinEnabled by viewModel.pinEnabled.observeAsState(initial = false)
-    val pinVerified by viewModel.pinVerified.observeAsState(initial = false)
-    val vmError by viewModel.error.observeAsState(initial = null)
+    val pinEnabled by viewModel.pinEnabled.collectAsState(initial = false)
+    val pinVerified by viewModel.pinVerified.collectAsState(initial = false)
+    val vmError by viewModel.error.collectAsState(initial = null)
 
     androidx.compose.runtime.LaunchedEffect(vmError) {
         if (vmError != null) {
