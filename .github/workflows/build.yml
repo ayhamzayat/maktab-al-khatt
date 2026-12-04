@@ -24,12 +24,12 @@ jobs:
 
       - name: Download Gradle
         run: |
-          curl -L https://services.gradle.org/distributions/gradle-8.5-bin.zip -o gradle.zip
+          curl -L https://services.gradle.org/distributions/gradle-8.7-bin.zip -o gradle.zip
           unzip -q gradle.zip
 
       - name: Generate Wrapper
         run: |
-          gradle-8.5/bin/gradle wrapper --gradle-version 8.5
+          gradle-8.7/bin/gradle wrapper --gradle-version 8.7
 
       - name: Build APK
         run: bash ./gradlew assembleDebug
