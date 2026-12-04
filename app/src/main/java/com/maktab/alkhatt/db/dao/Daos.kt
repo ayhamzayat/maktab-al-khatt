@@ -6,7 +6,6 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import androidx.room.Delete
-import androidx.room.Transaction
 import com.maktab.alkhatt.model.*
 import java.time.Instant
 import kotlinx.coroutines.flow.Flow
