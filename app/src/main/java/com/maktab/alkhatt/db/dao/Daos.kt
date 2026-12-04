@@ -47,11 +47,8 @@ interface AccountDao {
     @Query("SELECT * FROM accounts WHERE party_role = :role AND current_balance >= debt_limit AND debt_limit > 0")
     suspend fun getAccountsAtDebtLimit(role: PartyRole): List<Account>
 
-    @Transaction
-    suspend fun updateBalance(accountId: Long, newBalance: Long) {
-        Query("UPDATE accounts SET current_balance = :newBalance, updated_at = :now WHERE id = :accountId")
-        .execute()
-    }
+    @Query("UPDATE accounts SET current_balance = :newBalance, updated_at = (CAST(strftime('%s', 'now') AS INTEGER) * 1000) WHERE id = :accountId")
+    suspend fun updateBalance(accountId: Long, newBalance: Long): Int
 
     @Query("UPDATE accounts SET current_balance = current_balance + :amount, updated_at = :now WHERE id = :id")
     suspend fun adjustBalance(id: Long, amount: Long, now: Instant)
@@ -305,12 +302,12 @@ interface ExchangeRateDao {
 @Dao
 interface BackupHistoryDao {
 
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insert(backup: BackupHistory): Long
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(history: BackupHistory): Long
 
-    @Query("SELECT * FROM backup_history ORDER BY created_at DESC LIMIT :limit")
-    suspend fun getRecent(limit: Int): List<BackupHistory>
+    @Query("SELECT * FROM backup_history ORDER BY created_at DESC")
+    suspend fun getAll(): List<BackupHistory>
 
-    @Query("SELECT MAX(created_at) FROM backup_history WHERE type = :type")
-    suspend fun getLastBackupTime(type: String): Instant?
+    @Query("DELETE FROM backup_history WHERE id = :id")
+    suspend fun delete(id: Long): Int
 }
