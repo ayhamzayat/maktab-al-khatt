@@ -1,41 +1,31 @@
 package com.maktab.alkhatt.ui.sale
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
+import com.maktab.alkhatt.ui.theme.info
+import com.maktab.alkhatt.ui.theme.success
+import com.maktab.alkhatt.ui.theme.warning
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.lazy.grid.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Phone
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.*
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.text.input.*
+import androidx.compose.ui.text.style.*
+import androidx.compose.ui.unit.*
 import com.maktab.alkhatt.R
 import com.maktab.alkhatt.model.Company
 import com.maktab.alkhatt.model.OperationType
@@ -105,7 +95,7 @@ fun SaleScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text("رقم الهاتف", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    spacer(Modifier.size(8.dp))
+                    Spacer(Modifier.size(8.dp))
                     TextField(
                         value = phoneNumber,
                         onValueChange = { newValue ->
@@ -140,7 +130,7 @@ fun SaleScreen(
                             Text("اختر فئة", fontSize = 14.sp, color = MaktabTheme.colorScheme.primary)
                         }
                     }
-                    spacer(Modifier.size(8.dp))
+                    Spacer(Modifier.size(8.dp))
                     TextField(
                         value = amount,
                         onValueChange = { newValue ->
@@ -165,7 +155,7 @@ fun SaleScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text("الفئات المتاحة", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                        spacer(Modifier.size(8.dp))
+                        Spacer(Modifier.size(8.dp))
                         androidx.compose.foundation.lazy.LazyRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
@@ -194,7 +184,7 @@ fun SaleScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text("الزبون", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    spacer(Modifier.size(8.dp))
+                    Spacer(Modifier.size(8.dp))
                     androidx.compose.material3.DropdownMenu(
                         expanded = selectedAccountId > 0,
                         onDismissRequest = { },
@@ -246,7 +236,7 @@ fun SaleScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text("طريقة الدفع", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    spacer(Modifier.size(8.dp))
+                    Spacer(Modifier.size(8.dp))
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         modifier = Modifier.fillMaxWidth()

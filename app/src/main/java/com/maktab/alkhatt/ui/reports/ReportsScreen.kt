@@ -1,36 +1,31 @@
 package com.maktab.alkhatt.ui.reports
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import com.maktab.alkhatt.ui.theme.info
+import com.maktab.alkhatt.ui.theme.success
+import com.maktab.alkhatt.ui.theme.warning
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.lazy.grid.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Assessment
-import androidx.compose.material.icons.filled.AttachMoney
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.TrendingUp
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.*
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.text.input.*
+import androidx.compose.ui.text.style.*
+import androidx.compose.ui.unit.*
 import com.maktab.alkhatt.R
 import com.maktab.alkhatt.repository.TransactionRepository
 import com.maktab.alkhatt.ui.theme.MaktabTheme
@@ -102,7 +97,7 @@ fun ReportsScreen(onBack: () -> Unit) {
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text("التقرير اليومي: ${formatDate(startDate)}", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaktabTheme.colorScheme.onPrimaryContainer)
-                    spacer(Modifier.size(16.dp))
+                    Spacer(Modifier.size(16.dp))
                     dailyReport?.let { report ->
                         ReportStatsCard(report = report)
                     }
@@ -117,7 +112,7 @@ fun ReportsScreen(onBack: () -> Unit) {
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text("التقرير الشهري: ${formatMonth(startDate)}", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaktabTheme.colorScheme.onSecondaryContainer)
-                    spacer(Modifier.size(16.dp))
+                    Spacer(Modifier.size(16.dp))
                     monthlyReport?.let { report ->
                         ReportStatsCard(report = report)
                     }
@@ -132,7 +127,7 @@ fun ReportsScreen(onBack: () -> Unit) {
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text("إحصائيات الفترة", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaktabTheme.colorScheme.onTertiaryContainer)
-                    spacer(Modifier.size(16.dp))
+                    Spacer(Modifier.size(16.dp))
                     periodStats?.let { stats ->
                         PeriodStatsCard(stats = stats)
                     }
@@ -177,7 +172,7 @@ fun PeriodStatsCard(stats: TransactionRepository.PeriodStats) {
             CompanyStatRow(company = company, stat = stat)
         }
 
-        spacer(Modifier.size(16.dp))
+        Spacer(Modifier.size(16.dp))
 
         Text("حسب النوع", fontSize = 16.sp, fontWeight = FontWeight.Bold)
         stats.byType.forEach { (type, stat) ->
@@ -240,7 +235,7 @@ fun TypeStatRow(type: com.maktab.alkhatt.model.OperationType, stat: TransactionR
 fun StatItem(label: String, value: String, icon: androidx.compose.ui.graphics.vector.ImageVector? = null, color: Color = androidx.compose.material3.MaterialTheme.colorScheme.onSurface) {
     Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
         icon?.let { Icon(it, contentDescription = "", tint = color, modifier = Modifier.size(20.dp)) }
-        spacer(Modifier.size(4.dp))
+        Spacer(Modifier.size(4.dp))
         Text(value, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = color, textAlign = TextAlign.Center)
         Text(label, fontSize = 10.sp, color = color.copy(alpha = 0.7f), textAlign = TextAlign.Center)
     }

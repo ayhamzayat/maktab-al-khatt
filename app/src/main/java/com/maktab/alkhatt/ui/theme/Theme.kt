@@ -1,9 +1,11 @@
 package com.maktab.alkhatt.ui.theme
 
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 
@@ -80,6 +82,22 @@ fun MaktabTheme(
     )
 }
 
-object Typography {
-    val fontFamily = androidx.compose.ui.text.font.FontFamily.Default
+private val Typography = androidx.compose.material3.Typography()
+
+/** Access to the app theme values, mirroring MaterialTheme. */
+object MaktabTheme {
+    val colorScheme: ColorScheme
+        @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme
+    val typography: androidx.compose.material3.Typography
+        @Composable @ReadOnlyComposable get() = MaterialTheme.typography
+    val shapes: androidx.compose.material3.Shapes
+        @Composable @ReadOnlyComposable get() = MaterialTheme.shapes
 }
+
+/** Extra semantic colours used across the app. */
+val ColorScheme.warning: Color get() = Color(0xFFF57C00)
+val ColorScheme.onWarning: Color get() = Color.White
+val ColorScheme.success: Color get() = Color(0xFF2E7D32)
+val ColorScheme.onSuccess: Color get() = Color.White
+val ColorScheme.info: Color get() = Color(0xFF1565C0)
+val ColorScheme.onInfo: Color get() = Color.White

@@ -1,44 +1,28 @@
 package com.maktab.alkhatt.ui.cashbox
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.lazy.grid.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.AttachMoney
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Money
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.*
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.text.input.*
+import androidx.compose.ui.text.style.*
+import androidx.compose.ui.unit.*
 import com.maktab.alkhatt.R
 import com.maktab.alkhatt.model.Movement
 import com.maktab.alkhatt.model.MovementType
@@ -123,7 +107,7 @@ fun CashboxScreen(onBack: () -> Unit) {
                 ) {
                     Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.ArrowDownward, contentDescription = "", tint = MaktabTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))
-                        spacer(Modifier.size(8.dp))
+                        Spacer(Modifier.size(8.dp))
                         Text("قبض", fontWeight = FontWeight.Bold, color = MaktabTheme.colorScheme.onPrimary)
                     }
                 }
@@ -134,7 +118,7 @@ fun CashboxScreen(onBack: () -> Unit) {
                 ) {
                     Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.ArrowUpward, contentDescription = "", tint = MaktabTheme.colorScheme.onError, modifier = Modifier.size(20.dp))
-                        spacer(Modifier.size(8.dp))
+                        Spacer(Modifier.size(8.dp))
                         Text("دفع", fontWeight = FontWeight.Bold, color = MaktabTheme.colorScheme.onError)
                     }
                 }
@@ -153,7 +137,7 @@ fun CashboxScreen(onBack: () -> Unit) {
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Icon(Icons.Default.AttachMoney, contentDescription = "", tint = MaktabTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(48.dp))
-                        spacer(Modifier.size(16.dp))
+                        Spacer(Modifier.size(16.dp))
                         Text("لا توجد حركات في هذا اليوم", fontSize = 16.sp, color = MaktabTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -214,7 +198,7 @@ fun MovementItem(movement: Movement) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(icon, contentDescription = "", tint = color, modifier = Modifier.size(24.dp))
-            spacer(Modifier.size(12.dp))
+            Spacer(Modifier.size(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(movement.note, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 Text(movement.movementType.name, fontSize = 12.sp, color = MaktabTheme.colorScheme.onSurfaceVariant)

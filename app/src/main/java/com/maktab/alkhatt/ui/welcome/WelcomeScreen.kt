@@ -1,32 +1,28 @@
 package com.maktab.alkhatt.ui.welcome
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.spacer
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Row
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.lazy.grid.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.*
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.text.input.*
+import androidx.compose.ui.text.style.*
+import androidx.compose.ui.unit.*
 import com.maktab.alkhatt.R
 import com.maktab.alkhatt.ui.theme.MaktabTheme
 import kotlinx.coroutines.launch
@@ -47,7 +43,7 @@ fun WelcomeScreen(onComplete: () -> Unit) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        spacer(Modifier.size(32.dp))
+        Spacer(Modifier.size(32.dp))
 
         Text(
             text = "مكتب الخط",
@@ -57,7 +53,7 @@ fun WelcomeScreen(onComplete: () -> Unit) {
             textAlign = TextAlign.Center
         )
 
-        spacer(Modifier.size(8.dp))
+        Spacer(Modifier.size(8.dp))
 
         Text(
             text = "تطبيق نقطة بيع واتصالات",
@@ -66,7 +62,7 @@ fun WelcomeScreen(onComplete: () -> Unit) {
             textAlign = TextAlign.Center
         )
 
-        spacer(Modifier.size(32.dp))
+        Spacer(Modifier.size(32.dp))
 
         androidx.compose.foundation.layout.Box(
             modifier = Modifier
@@ -85,7 +81,7 @@ fun WelcomeScreen(onComplete: () -> Unit) {
                     textAlign = TextAlign.Center
                 )
 
-                spacer(Modifier.size(16.dp))
+                Spacer(Modifier.size(16.dp))
 
                 Text(
                     text = "نظام العمولة الافتراضي: ${commissionRate}٪ من كل عملية ناجحة\n\n" +
@@ -99,7 +95,7 @@ fun WelcomeScreen(onComplete: () -> Unit) {
                     textAlign = TextAlign.Center
                 )
 
-                spacer(Modifier.size(16.dp))
+                Spacer(Modifier.size(16.dp))
 
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -115,7 +111,7 @@ fun WelcomeScreen(onComplete: () -> Unit) {
                     )
                 }
 
-                spacer(Modifier.size(16.dp))
+                Spacer(Modifier.size(16.dp))
 
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -136,7 +132,7 @@ fun WelcomeScreen(onComplete: () -> Unit) {
             }
         }
 
-        spacer(Modifier.size(32.dp))
+        Spacer(Modifier.size(32.dp))
 
         Button(
             onClick = {
